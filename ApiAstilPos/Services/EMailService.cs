@@ -42,6 +42,13 @@ namespace ApiAstilPos.Services
                         HtmlBody = GenerarHtmlNota(facturaData)
                     };
                 }
+                else if (idMetodoDian == 6)
+                {
+                    bodyBuilder = new BodyBuilder
+                    {
+                        HtmlBody = GenerarHtmlNotaDebito(facturaData)
+                    };
+                }
 
 
                 // Crear archivo ZIP
@@ -82,6 +89,11 @@ namespace ApiAstilPos.Services
                     {
                         fileName = $"NotaCredito_{facturaData.NumeroDocumento}.zip";
                     }
+                    else if (idMetodoDian == 6)
+                    {
+                        fileName = $"NotaDebito_{facturaData.NumeroDocumento}.zip";
+                    }
+
 
                     bodyBuilder.Attachments.Add(
                         fileName,
@@ -231,6 +243,66 @@ namespace ApiAstilPos.Services
                         
                         <p>
                             Nota Crédito Electrónica N° {facturaData.NumeroDocumento} por un importe de ${facturaData.Total:N2} de {facturaData.FacturadorNombre}. 
+                            Consulte los detalles de plazo y modo de pago en el documento.
+                        </p>
+                        
+                        <p>En caso de requerir cualquier aclaración, por favor no dude en contactarnos.</p>
+                        
+                        <p>Saludos cordiales,</p>
+                        
+                        <hr>
+                        
+                        <p class=""company-name"">{facturaData.FacturadorNombre}</p>
+                        
+                        <hr>
+                        
+                        <p class=""legal"">
+                            <strong>AVISO:</strong> Este correo electrónico y sus documentos adjuntos son confidenciales y para uso exclusivo 
+                            de la persona o entidad a la cual está dirigido. Si no es usted el destinatario, cualquier retención, difusión, 
+                            distribución o copia de este mensaje está prohibida.
+                        </p>
+                    </div>
+                </body>
+                </html>
+            ";
+        }
+
+        private string GenerarHtmlNotaDebito(FacturaEmailDto facturaData)
+        {
+            return $@"
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset=""UTF-8"">
+                    <style>
+                        body {{ font-family: Arial, sans-serif; margin: 0; padding: 20px; }}
+                        .container {{ max-width: 600px; margin: 0 auto; }}
+                        .header {{ text-align: left; margin-bottom: 20px; }}
+                        .header h1 {{ margin: 0 0 5px 0; font-size: 16px; font-weight: 400; }}
+                        .header h2 {{ margin: 0; font-size: 16px; font-weight: bold; }}
+                        hr {{ border: none; border-top: 1px solid #ccc; margin: 20px 0; }}
+                        p {{ font-size: 14px; line-height: 1.6; margin: 0 0 15px 0; text-align: justify; }}
+                        .company-name {{ font-size: 14px; font-weight: bold; margin-top: 30px; }}
+                        .legal {{ color: #666; font-size: 11px; line-height: 1.4; margin-top: 20px; }}
+                    </style>
+                </head>
+                <body>
+                    <div class=""container"">
+                        <div class=""header"">
+                            <h1>Su Nota Débito</h1>
+                            <h2>{facturaData.NumeroDocumento}</h2>
+                        </div>
+                        
+                        <hr>
+                        
+                        <p>Adjunto realizamos envío de la siguiente documentación:</p>
+                        
+                        <p>
+                            Representación Gráfica de la Nota Débito Electrónica N° {facturaData.NumeroDocumento}.
+                        </p>
+                        
+                        <p>
+                            Nota Débito Electrónica N° {facturaData.NumeroDocumento} por un importe de ${facturaData.Total:N2} de {facturaData.FacturadorNombre}. 
                             Consulte los detalles de plazo y modo de pago en el documento.
                         </p>
                         
