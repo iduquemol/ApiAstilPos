@@ -80,7 +80,7 @@ namespace ApiAstilPos.Controllers
                 // Por seguridad, respondemos mensaje genérico tanto si existe como si no
                 if (encontrado && !string.IsNullOrWhiteSpace(email))
                 {
-                    string frontendUrl = _configuration["FrontendUrl"] ?? "http://localhost:5173";
+                    string frontendUrl = _configuration["FrontendUrl"] ?? "https://storagepositq.z13.web.core.windows.net/";
                     string enlace = $"{frontendUrl.TrimEnd('/')}/restablecer-password?token={Uri.EscapeDataString(token)}";
 
                     await EnviarCorreoRecuperacion(email, nombreUsuario, enlace);
